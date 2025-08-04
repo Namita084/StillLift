@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StillLift - Card Reveal Experience</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="light-mode">
+    <!-- Animated background blobs -->
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+    </div>
+
+    <header class="glass-header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>StillLift</h1>
+                <span class="version-indicator">Option 1 - Card Reveal</span>
+            </div>
+            <div class="controls">
+                <button id="theme-toggle" class="control-btn glass-btn" aria-label="Toggle dark mode">
+                    <span class="light-icon">🌙</span>
+                    <span class="dark-icon">☀️</span>
+                </button>
+                <button id="read-aloud-toggle" class="control-btn glass-control" aria-label="Read aloud messages">
+                    <span class="control-icon">🔊</span>
+                </button>
+                <button id="screenless-toggle" class="control-btn glass-control" aria-label="Screenless mode">
+                    <span class="control-icon">👁️‍🗨️</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Landing Screen -->
+        <section id="landing-screen" class="screen active">
+            <div class="container">
+                <div class="mood-question">
+                    <h2>How are you feeling today?</h2>
+                </div>
+                <div class="mood-buttons">
+                    <button class="mood-btn glass-card good" data-mood="good">
+                        <div class="mood-content">
+                            <span class="mood-emoji">😊</span>
+                            <span class="mood-text">Good</span>
+                        </div>
+                        <div class="accent-blob good-blob"></div>
+                    </button>
+                    <button class="mood-btn glass-card okay" data-mood="okay">
+                        <div class="mood-content">
+                            <span class="mood-emoji">😐</span>
+                            <span class="mood-text">Okay</span>
+                        </div>
+                        <div class="accent-blob okay-blob"></div>
+                    </button>
+                    <button class="mood-btn glass-card bad" data-mood="bad">
+                        <div class="mood-content">
+                            <span class="mood-emoji">😔</span>
+                            <span class="mood-text">Bad</span>
+                        </div>
+                        <div class="accent-blob bad-blob"></div>
+                    </button>
+                    <button class="mood-btn glass-card awful" data-mood="awful">
+                        <div class="mood-content">
+                            <span class="mood-emoji">😢</span>
+                            <span class="mood-text">Awful</span>
+                        </div>
+                        <div class="accent-blob awful-blob"></div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Context Selection Screen -->
+        <section id="context-screen" class="screen">
+            <div class="container">
+                <div class="context-question">
+                    <h2>Where are you right now?</h2>
+                </div>
+                <div class="context-buttons">
+                    <button class="context-btn glass-card safe" data-context="safe">
+                        <div class="context-content">
+                            <span class="context-icon">🪑</span>
+                            <div class="context-text-group">
+                                <span class="context-text">Safe Place</span>
+                                <span class="context-subtitle">(seated, able to interact physically)</span>
+                            </div>
+                        </div>
+                        <div class="accent-blob safe-blob"></div>
+                    </button>
+                    <button class="context-btn glass-card moving" data-context="moving">
+                        <div class="context-content">
+                            <span class="context-icon">🚶</span>
+                            <div class="context-text-group">
+                                <span class="context-text">On the Move</span>
+                                <span class="context-subtitle">(walking, commuting, etc.)</span>
+                            </div>
+                        </div>
+                        <div class="accent-blob moving-blob"></div>
+                    </button>
+                </div>
+                <button class="back-btn glass-btn" id="back-to-mood">← Back</button>
+            </div>
+        </section>
+
+        <!-- Card Selection Screen -->
+        <section id="card-selection-screen" class="screen">
+            <div class="container">
+                <div class="card-selection-intro">
+                    <h2>Choose your guidance card</h2>
+                    <p>Trust your intuition and select the card that calls to you</p>
+                </div>
+                <div class="tarot-cards-container">
+                    <div class="tarot-card" data-card="0">
+                        <div class="card-inner">
+                            <div class="card-back">
+                                <div class="card-pattern"></div>
+                                <div class="card-mystique">✨</div>
+                            </div>
+                            <div class="card-front">
+                                <div class="card-content" id="card-content-0">
+                                    <!-- Content populated by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tarot-card" data-card="1">
+                        <div class="card-inner">
+                            <div class="card-back">
+                                <div class="card-pattern"></div>
+                                <div class="card-mystique">🌟</div>
+                            </div>
+                            <div class="card-front">
+                                <div class="card-content" id="card-content-1">
+                                    <!-- Content populated by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tarot-card" data-card="2">
+                        <div class="card-inner">
+                            <div class="card-back">
+                                <div class="card-pattern"></div>
+                                <div class="card-mystique">💫</div>
+                            </div>
+                            <div class="card-front">
+                                <div class="card-content" id="card-content-2">
+                                    <!-- Content populated by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="back-btn glass-btn" id="back-to-context">← Back</button>
+            </div>
+        </section>
+
+        <!-- Message Screen -->
+        <section id="message-screen" class="screen">
+            <div class="container">
+                <div class="message-content glass-card revealed-card">
+                    <div class="message-header">
+                        <h3 class="message-title" id="message-title">Deep Breathing</h3>
+                        <button class="audio-play-btn glass-btn" id="audio-play" aria-label="Play audio">
+                            <span class="speaker-icon">🔊</span>
+                        </button>
+                    </div>
+                    <div class="message-text" id="message-text">
+                        <!-- Message will be populated by JavaScript -->
+                    </div>
+                    <div class="micro-tips" id="micro-tips">
+                        <!-- Micro tips will be populated by JavaScript -->
+                    </div>
+                </div>
+                <div class="message-actions">
+                    <button class="action-btn primary glass-btn neubrutalism-btn" id="give-me-another">Give Me Another</button>
+                    <button class="action-btn secondary glass-btn neubrutalism-btn" id="start-over">Start Over</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass-footer">
+        <div class="footer-content">
+            <div class="footer-section support-section">
+                <div class="personalized-support">
+                    <p>Want personalised support? <a href="#" class="stillzone-link">Click here!</a></p>
+                    <span class="visit-note">(visit StillZone)</span>
+                </div>
+            </div>
+            <div class="footer-section emergency-section">
+                <div class="emergency-support">
+                    <p>Need Emergency Support?</p>
+                    <a href="tel:988" class="emergency-number">Call 988</a>
+                    <span class="helpline-note">(Suicide & Crisis Lifeline)</span>
+                </div>
+            </div>
+            <div class="footer-section adsense-section">
+                <div class="adsense-placeholder">
+                    <p>Advertisement Space</p>
+                    <div class="adsense-container">
+                        <!-- AdSense content will be placed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

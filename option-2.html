@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StillLift - Scratch Card Experience</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="scratch-card.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="light-mode">
+    <!-- Animated background blobs -->
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+    </div>
+
+    <header class="glass-header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>StillLift</h1>
+                <span class="version-indicator">Option 2 - Scratch Card</span>
+            </div>
+            <div class="controls">
+                <div id="theme-toggle" class="toggle-switch" aria-label="Toggle dark mode">
+                    <span class="toggle-icon left">☀️</span>
+                    <span class="toggle-icon right">🌙</span>
+                </div>
+                <button id="read-aloud-toggle" class="control-btn glass-control" aria-label="Read aloud messages">
+                    <span class="control-icon">🔊</span>
+                </button>
+                <button id="screenless-toggle" class="control-btn glass-control" aria-label="Screenless mode">
+                    <span class="control-icon">👁️‍🗨️</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Landing Screen -->
+        <section id="landing-screen" class="screen active">
+            <div class="container">
+                <div class="mood-question">
+                    <h2>How are you feeling today?</h2>
+                </div>
+                <div class="mood-buttons">
+                    <button class="mood-btn glass-card good" data-mood="good">
+                        <div class="mood-content">
+                            <span class="mood-emoji">😊</span>
+                            <span class="mood-text">Good</span>
+                        </div>
+                        <div class="accent-blob good-blob"></div>
+                    </button>
+                    <button class="mood-btn glass-card okay" data-mood="okay">
+                        <div class="mood-content">
+                            <span class="mood-emoji">😐</span>
+                            <span class="mood-text">Okay</span>
+                        </div>
+                        <div class="accent-blob okay-blob"></div>
+                    </button>
+                    <button class="mood-btn glass-card bad" data-mood="bad">
+                        <div class="mood-content">
+                            <span class="mood-emoji">😔</span>
+                            <span class="mood-text">Bad</span>
+                        </div>
+                        <div class="accent-blob bad-blob"></div>
+                    </button>
+                    <button class="mood-btn glass-card awful" data-mood="awful">
+                        <div class="mood-content">
+                            <span class="mood-emoji">😢</span>
+                            <span class="mood-text">Awful</span>
+                        </div>
+                        <div class="accent-blob awful-blob"></div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Context Selection Screen -->
+        <section id="context-screen" class="screen">
+            <div class="container">
+                <div class="context-question">
+                    <h2>Where are you right now?</h2>
+                </div>
+                <div class="context-buttons">
+                    <button class="context-btn glass-card safe" data-context="safe">
+                        <div class="context-content">
+                            <span class="context-icon">🪑</span>
+                            <div class="context-text-group">
+                                <span class="context-text">Safe Place</span>
+                                <span class="context-subtitle">(seated, able to interact physically)</span>
+                            </div>
+                        </div>
+                        <div class="accent-blob safe-blob"></div>
+                    </button>
+                    <button class="context-btn glass-card moving" data-context="moving">
+                        <div class="context-content">
+                            <span class="context-icon">🚶</span>
+                            <div class="context-text-group">
+                                <span class="context-text">On the Move</span>
+                                <span class="context-subtitle">(walking, commuting, etc.)</span>
+                            </div>
+                        </div>
+                        <div class="accent-blob moving-blob"></div>
+                    </button>
+                </div>
+                <button class="back-btn glass-btn" id="back-to-mood">← Back</button>
+            </div>
+        </section>
+
+        <!-- Scratch Card Screen -->
+        <section id="scratch-card-screen" class="screen">
+            <div class="container">
+                <div class="scratch-intro">
+                    <h2>Reveal your guidance</h2>
+                    <p>Scratch to uncover your personalized message</p>
+                </div>
+                <div class="scratch-card-container">
+                    <canvas id="scratch-canvas" class="scratch-canvas"></canvas>
+                    <div class="scratch-content" id="scratch-content">
+                        <h3 class="scratch-title" id="scratch-title">Deep Breathing</h3>
+                        <p class="scratch-message" id="scratch-message">
+                            Take a moment to appreciate this feeling. You're doing well, and that's worth celebrating.
+                        </p>
+                    </div>
+                    <div class="scratch-overlay" id="scratch-overlay">
+                        <div class="scratch-pattern"></div>
+                        <div class="scratch-sparkles">✨</div>
+                        <div class="scratch-hint">Scratch here to reveal</div>
+                    </div>
+                </div>
+                <button class="back-btn glass-btn" id="back-to-context">← Back</button>
+            </div>
+        </section>
+
+        <!-- Message Screen -->
+        <section id="message-screen" class="screen">
+            <div class="container">
+                <div class="message-content glass-card revealed-card">
+                    <div class="message-header">
+                        <h3 class="message-title" id="message-title">Deep Breathing</h3>
+                        <button class="audio-play-btn glass-btn" id="audio-play" aria-label="Play audio">
+                            <span class="speaker-icon">🔊</span>
+                        </button>
+                    </div>
+                    <div class="message-text" id="message-text">
+                        <!-- Message will be populated by JavaScript -->
+                    </div>
+                    <div class="micro-tips" id="micro-tips">
+                        <!-- Micro tips will be populated by JavaScript -->
+                    </div>
+                </div>
+                <div class="message-actions">
+                    <button class="action-btn primary glass-btn neubrutalism-btn" id="give-me-another">Give Me Another</button>
+                    <button class="action-btn secondary glass-btn neubrutalism-btn" id="start-over">Start Over</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass-footer">
+        <div class="footer-content">
+            <!-- Personalized Support Card -->
+            <div class="footer-card support-card">
+                <p class="support-text">Want personalized coping tools?</p>
+                <a href="#" class="stillzone-btn">Visit StillZone</a>
+            </div>
+            
+            <!-- Emergency Support Card -->
+            <div class="footer-card emergency-card">
+                <p class="emergency-text">Need emergency support?</p>
+                <a href="tel:988" class="emergency-contact">
+                    <span class="phone-icon">📞</span>
+                    <span>988</span>
+                </a>
+            </div>
+            
+            <!-- AdSense Card -->
+            <div class="footer-card adsense-card">
+                <p>Advertisement Space</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="scratch-card.js"></script>
+</body>
+</html>

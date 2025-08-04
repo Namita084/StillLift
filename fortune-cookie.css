@@ -1,0 +1,429 @@
+/* Fortune Cookie Specific Styles */
+
+.fortune-intro {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+}
+
+.fortune-intro h2 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.fortune-intro p {
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    color: var(--text-dark);
+    opacity: 0.8;
+}
+
+.dark-mode .fortune-intro h2,
+.dark-mode .fortune-intro p {
+    color: var(--text-light);
+}
+
+/* Fortune Cookie Container */
+.fortune-cookie-container {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    height: 300px;
+    margin: 0 auto var(--spacing-xl);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Cookie Wrapper */
+.cookie-wrapper {
+    position: relative;
+    width: 200px;
+    height: 150px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    animation: cookieFloat 4s ease-in-out infinite;
+    filter: drop-shadow(0 15px 35px rgba(114, 160, 193, 0.3));
+}
+
+.cookie-wrapper:hover {
+    transform: scale(1.05);
+}
+
+.cookie-wrapper.cracking {
+    animation: cookieShake 0.5s ease-in-out;
+}
+
+.cookie-wrapper.opened {
+    transform: scale(1.1);
+}
+
+/* Cookie Halves */
+.cookie-half {
+    position: absolute;
+    width: 100%;
+    height: 50%;
+    border-radius: 50%;
+    background: 
+        linear-gradient(135deg, 
+            rgba(230, 181, 102, 0.9), 
+            rgba(212, 166, 71, 0.8)
+        );
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        0 4px 16px rgba(114, 160, 193, 0.2);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+.cookie-top {
+    top: 0;
+    transform-origin: bottom center;
+}
+
+.cookie-bottom {
+    bottom: 0;
+    transform-origin: top center;
+}
+
+.cookie-wrapper.opened .cookie-top {
+    transform: rotateX(-45deg) translateY(-20px);
+}
+
+.cookie-wrapper.opened .cookie-bottom {
+    transform: rotateX(45deg) translateY(20px);
+}
+
+/* Cookie Surface Texture */
+.cookie-surface {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.3) 2px, transparent 2px),
+        radial-gradient(circle at 60% 20%, rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+        radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.25) 1.5px, transparent 1.5px),
+        radial-gradient(circle at 30% 80%, rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+    opacity: 0.8;
+}
+
+/* Cookie Crack Effect */
+.cookie-crack {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        #8B7355 20%,
+        #8B7355 80%,
+        transparent 100%
+    );
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+.cookie-wrapper.cracking .cookie-crack {
+    opacity: 1;
+    animation: crackGrow 0.5s ease-out;
+}
+
+/* Fortune Slip */
+.fortune-slip {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 250px;
+    min-height: 100px;
+    background: var(--glass-bg-strong);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 2px solid var(--primary-blue);
+    border-radius: 12px;
+    box-shadow: var(--neubrutalism-shadow);
+    transform: translate(-50%, -50%) scale(0) rotateZ(-5deg);
+    opacity: 0;
+    transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 10;
+}
+
+.fortune-slip.revealed {
+    transform: translate(-50%, -50%) scale(1) rotateZ(0deg);
+    opacity: 1;
+}
+
+.slip-content {
+    padding: var(--spacing-md);
+    text-align: center;
+}
+
+.fortune-title {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: var(--spacing-sm);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.fortune-message {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.dark-mode .fortune-title,
+.dark-mode .fortune-message {
+    color: var(--text-light);
+}
+
+/* Tap Hint */
+.tap-hint {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    opacity: 1;
+    transition: var(--transition-smooth);
+    animation: hintPulse 2s ease-in-out infinite;
+}
+
+.tap-hint.hidden {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+}
+
+.hint-text {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    opacity: 0.8;
+    display: block;
+    margin-bottom: var(--spacing-xs);
+}
+
+.dark-mode .hint-text {
+    color: var(--text-light);
+}
+
+.hint-sparkles {
+    font-size: 1.2rem;
+    opacity: 0.7;
+    animation: sparkleShimmer 2s ease-in-out infinite;
+    letter-spacing: 4px;
+}
+
+/* Particle Effects */
+.fortune-particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--pastel-yellow);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 15;
+    animation: fortuneParticle 2s ease-out forwards;
+}
+
+.fortune-particle.sparkle {
+    background: var(--pastel-blue);
+    animation: fortuneSparkle 1.5s ease-out forwards;
+}
+
+/* Animations */
+@keyframes cookieBounce {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-5px) rotate(1deg);
+    }
+    75% {
+        transform: translateY(-3px) rotate(-1deg);
+    }
+}
+
+@keyframes cookieShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px) rotate(-1deg); }
+    75% { transform: translateX(3px) rotate(1deg); }
+}
+
+@keyframes crackGrow {
+    0% {
+        width: 0%;
+        left: 50%;
+    }
+    100% {
+        width: 100%;
+        left: 0%;
+    }
+}
+
+@keyframes hintPulse {
+    0%, 100% {
+        opacity: 0.8;
+        transform: translateX(-50%) scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.05);
+    }
+}
+
+@keyframes sparkleRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes fortuneParticle {
+    0% {
+        opacity: 1;
+        transform: scale(0) translateY(0);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1) translateY(-20px);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.5) translateY(-40px);
+    }
+}
+
+@keyframes fortuneSparkle {
+    0% {
+        opacity: 1;
+        transform: scale(0) rotate(0deg);
+    }
+    50% {
+        opacity: 0.9;
+        transform: scale(1.2) rotate(180deg);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.3) rotate(360deg);
+    }
+}
+
+/* Fortune Revealed State */
+.fortune-revealed .fortune-slip {
+    animation: fortuneSlipReveal 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+@keyframes fortuneSlipReveal {
+    0% {
+        transform: translate(-50%, -50%) scale(0) rotateZ(-15deg);
+        opacity: 0;
+    }
+    60% {
+        transform: translate(-50%, -50%) scale(1.1) rotateZ(5deg);
+        opacity: 0.9;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1) rotateZ(0deg);
+        opacity: 1;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .fortune-cookie-container {
+        max-width: 280px;
+        height: 280px;
+    }
+    
+    .cookie-wrapper {
+        width: 180px;
+        height: 135px;
+    }
+    
+    .fortune-slip {
+        width: 220px;
+        min-height: 90px;
+    }
+    
+    .fortune-title {
+        font-size: 1.1rem;
+    }
+    
+    .fortune-message {
+        font-size: 0.85rem;
+    }
+    
+    .fortune-intro h2 {
+        font-size: 1.75rem;
+    }
+    
+    .fortune-intro p {
+        font-size: 1rem;
+    }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .cookie-wrapper {
+        cursor: default;
+    }
+    
+    .hint-text {
+        font-size: 0.85rem;
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    .cookie-half {
+        background: linear-gradient(135deg, #FFD700, #FFA500);
+        border-color: #000000;
+    }
+    
+    .dark-mode .cookie-half {
+        border-color: #FFFFFF;
+    }
+    
+    .fortune-slip {
+        background: var(--off-white);
+        border-color: #000000;
+    }
+    
+    .dark-mode .fortune-slip {
+        background: var(--dark-bg);
+        border-color: #FFFFFF;
+    }
+}
+
+/* Cookie animations */
+@keyframes cookieBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    25% { transform: translateY(-8px) scale(1.02); }
+    50% { transform: translateY(-4px) scale(1.01); }
+    75% { transform: translateY(-2px) scale(1.005); }
+}
+
+@keyframes cookieFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@keyframes sparkleShimmer {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}

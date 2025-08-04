@@ -207,18 +207,50 @@ class StillLift {
             btn.addEventListener('click', (e) => this.selectContext(e.target.closest('.context-btn').dataset.context));
         });
 
+        // Card selection
+        document.querySelectorAll('.tarot-card').forEach(card => {
+            card.addEventListener('click', (e) => this.selectCard(e.target.closest('.tarot-card').dataset.card));
+        });
+
         // Navigation
-        document.getElementById('back-to-mood').addEventListener('click', () => this.showScreen('landing-screen'));
-        document.getElementById('start-over').addEventListener('click', () => this.resetApp());
-        document.getElementById('give-me-another').addEventListener('click', () => this.showNextMessage());
+        const backToMood = document.getElementById('back-to-mood');
+        if (backToMood) {
+            backToMood.addEventListener('click', () => this.showScreen('landing-screen'));
+        }
+        
+        const backToContext = document.getElementById('back-to-context');
+        if (backToContext) {
+            backToContext.addEventListener('click', () => this.showScreen('context-screen'));
+        }
+        
+        const startOver = document.getElementById('start-over');
+        if (startOver) {
+            startOver.addEventListener('click', () => this.resetApp());
+        }
+        
+        const giveMeAnother = document.getElementById('give-me-another');
+        if (giveMeAnother) {
+            giveMeAnother.addEventListener('click', () => this.showNextMessage());
+        }
 
         // Audio controls
-        document.getElementById('audio-play').addEventListener('click', () => this.playCurrentMessage());
+        const audioPlay = document.getElementById('audio-play');
+        if (audioPlay) {
+            audioPlay.addEventListener('click', () => this.playCurrentMessage());
+        }
 
         // Accessibility controls
         document.getElementById('theme-toggle').addEventListener('click', () => this.toggleTheme());
-        document.getElementById('audio-toggle').addEventListener('click', () => this.toggleAudio());
-        document.getElementById('screenless-toggle').addEventListener('click', () => this.toggleScreenless());
+        
+        const readAloudToggle = document.getElementById('read-aloud-toggle');
+        if (readAloudToggle) {
+            readAloudToggle.addEventListener('click', () => this.toggleReadAloud());
+        }
+        
+        const screenlessToggle = document.getElementById('screenless-toggle');
+        if (screenlessToggle) {
+            screenlessToggle.addEventListener('click', () => this.toggleScreenless());
+        }
 
         // Keyboard navigation
         document.addEventListener('keydown', (e) => this.handleKeyboard(e));
@@ -233,13 +265,63 @@ class StillLift {
 
     selectContext(context) {
         this.currentContext = context;
-        this.showMessage();
-        this.speakText(`You're in a ${context} place. Here's something that might help.`);
+        
+        // Check which experience screen is available
+        if (document.getElementById('card-selection-screen')) {
+            this.prepareCards();
+            this.showScreen('card-selection-screen');
+            this.speakText(`You're in a ${context} place. Choose a card that calls to you.`);
+        } else if (document.getElementById('scratch-card-screen')) {
+            this.showScreen('scratch-card-screen');
+            this.speakText(`You're in a ${context} place. Scratch to reveal your guidance.`);
+        } else if (document.getElementById('fortune-cookie-screen')) {
+            this.showScreen('fortune-cookie-screen');
+            this.speakText(`You're in a ${context} place. Tap to open your wellness fortune.`);
+        } else {
+            // Fallback to direct message
+            this.showMessage();
+        }
+    }
+
+    prepareCards() {
+        const messages = this.messages[this.currentMood][this.currentContext];
+        // Shuffle and select 3 random messages for the cards
+        const shuffledMessages = [...messages].sort(() => Math.random() - 0.5).slice(0, 3);
+        
+        shuffledMessages.forEach((messageData, index) => {
+            const cardContent = document.getElementById(`card-content-${index}`);
+            cardContent.innerHTML = `
+                <h4>${messageData.title}</h4>
+                <p>${messageData.message.substring(0, 100)}...</p>
+            `;
+        });
+        
+        this.cardMessages = shuffledMessages;
+    }
+
+    selectCard(cardIndex) {
+        const selectedCard = document.querySelector(`.tarot-card[data-card="${cardIndex}"]`);
+        
+        // Add zoom and flip effects
+        selectedCard.classList.add('flipped', 'zoomed');
+        
+        // Fade out other cards with calming effect
+        document.querySelectorAll('.tarot-card').forEach((card, index) => {
+            if (index !== parseInt(cardIndex)) {
+                card.classList.add('faded-out');
+            }
+        });
+        
+        // Wait for flip animation, then show message with calming delay
+        setTimeout(() => {
+            this.currentSelectedMessage = this.cardMessages[cardIndex];
+            this.showScreen('message-screen');
+        }, 1200);
     }
 
     showMessage() {
-        const messages = this.messages[this.currentMood][this.currentContext];
-        const messageData = messages[this.currentMessageIndex];
+        // Use selected card message if available, otherwise use current message index
+        const messageData = this.currentSelectedMessage || this.messages[this.currentMood][this.currentContext][this.currentMessageIndex];
         const tips = this.microTips[this.currentMood];
 
         document.getElementById('message-title').textContent = messageData.title;
@@ -277,16 +359,32 @@ class StillLift {
     }
 
     showScreen(screenId) {
-        document.querySelectorAll('.screen').forEach(screen => {
-            screen.classList.remove('active');
-        });
-        document.getElementById(screenId).classList.add('active');
+        const currentScreen = document.querySelector('.screen.active');
+        const newScreen = document.getElementById(screenId);
+        
+        if (currentScreen) {
+            currentScreen.classList.add('sliding-out');
+            setTimeout(() => {
+                currentScreen.classList.remove('active', 'sliding-out');
+            }, 800);
+        }
+        
+        setTimeout(() => {
+            newScreen.classList.add('active');
+        }, 400);
     }
 
     resetApp() {
         this.currentMood = null;
         this.currentContext = null;
         this.currentMessageIndex = 0;
+        this.currentSelectedMessage = null;
+        
+        // Reset all cards
+        document.querySelectorAll('.tarot-card').forEach(card => {
+            card.classList.remove('flipped');
+        });
+        
         this.showScreen('landing-screen');
         this.stopSpeaking();
         this.speakText('How are you feeling today?');
@@ -294,35 +392,29 @@ class StillLift {
 
     toggleTheme() {
         const body = document.body;
+        const themeToggle = document.getElementById('theme-toggle');
         const isDark = body.classList.contains('dark-mode');
         
         if (isDark) {
             body.classList.remove('dark-mode');
             body.classList.add('light-mode');
+            themeToggle.classList.remove('active');
             localStorage.setItem('theme', 'light');
         } else {
             body.classList.remove('light-mode');
             body.classList.add('dark-mode');
+            themeToggle.classList.add('active');
             localStorage.setItem('theme', 'dark');
         }
     }
 
-    toggleAudio() {
+    toggleReadAloud() {
         this.audioEnabled = !this.audioEnabled;
-        const body = document.body;
+        const toggle = document.getElementById('read-aloud-toggle');
+        toggle.classList.toggle('active', this.audioEnabled);
         
-        if (this.audioEnabled) {
-            body.classList.add('audio-enabled');
-            body.classList.remove('audio-disabled');
-            localStorage.setItem('audio', 'enabled');
-            this.speakText('Audio mode enabled. I will read all text aloud.');
-        } else {
-            body.classList.add('audio-disabled');
-            body.classList.remove('audio-enabled');
-            localStorage.setItem('audio', 'disabled');
-            this.stopSpeaking();
-            this.speakText('Audio mode disabled.');
-        }
+        localStorage.setItem('audio', this.audioEnabled ? 'enabled' : 'disabled');
+        this.speakText(this.audioEnabled ? 'Read aloud enabled' : 'Read aloud disabled');
     }
 
     toggleScreenless() {
@@ -377,9 +469,11 @@ class StillLift {
     loadUserPreferences() {
         // Load theme preference
         const savedTheme = localStorage.getItem('theme');
+        const themeToggle = document.getElementById('theme-toggle');
         if (savedTheme === 'dark') {
             document.body.classList.remove('light-mode');
             document.body.classList.add('dark-mode');
+            themeToggle.classList.add('active');
         }
 
         // Load audio preference
